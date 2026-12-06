@@ -28,8 +28,8 @@ COPY src ./src
 COPY scripts/healthcheck.js ./scripts/healthcheck.js
 
 # Session and outputs live in /data, owned by the unprivileged "node" user.
+# Persist /data by attaching a Railway Volume mounted at /data.
 RUN mkdir -p /data && chown node:node /data
-VOLUME ["/data"]
 USER node
 WORKDIR /data
 
